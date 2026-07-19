@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | Taxi Booking App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="glass">
+        <a href="index.html" class="logo"><i class="bi bi-car-front-fill"></i> TaxiBook</a>
+    </nav>
+
+    <main class="container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh;">
+        <div class="glass glass-card" style="width: 100%; max-width: 500px;">
+            <h2 style="text-align: center; color: var(--primary);">Complete Payment</h2>
+            
+            <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; text-align: center;">
+                <p>Total Fare</p>
+                <h1 id="payment-amount" style="color: var(--secondary); font-size: 3rem;">$0.00</h1>
+            </div>
+
+            <form onsubmit="processPayment(event)">
+                <div class="input-group">
+                    <label>Select Payment Method</label>
+                    <select name="payment_method" required>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="UPI">UPI</option>
+                        <option value="Wallet">Digital Wallet</option>
+                        <option value="Cash">Cash to Driver</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="margin-top: 1.5rem; width: 100%;">
+                    <i class="bi bi-lock-fill"></i> Pay Securely
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        let currentBooking = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            currentBooking = JSON.parse(localStorage.getItem('current_booking'));
+            if (!currentBooking) {
+                window.location.href = 'customer_dashboard.html';
+                return;
+            }
+            document.getElementById('payment-amount').innerText = `$${currentBooking.fare.toFixed(2)}`;
+        });
+
+        async function processPayment(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            const user = JSON.parse(localStorage.getItem('user'));
+            
+            const paymentData = {
+                booking_id: currentBooking.id,
+                customer_id: user.customer_id,
+                amount: currentBooking.fare,
+                payment_method: data.payment_method
+            };
+
+            const result = await apiCall('/payments/add/', 'POST', paymentData);
+            if (result && result.status === 201) {
+                showToast("Payment Successful!");
+                localStorage.removeItem('current_booking');
+                setTimeout(() => window.location.href = 'customer_dashboard.html', 1500);
+            } else {
+                showToast(result?.message || "Payment failed", "error");
+            }
+        }
+    </script>
+</body>
+</html>

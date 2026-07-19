@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Taxis | Taxi Booking App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="glass">
+        <a href="index.html" class="logo"><i class="bi bi-car-front-fill"></i> TaxiBook</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html" class="btn btn-primary">Book Now</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 style="margin-bottom: 2rem; font-size: 2.5rem; text-align: center; color: var(--primary);">Our Premium Fleet</h2>
+        
+        <div class="grid animate-grid" id="taxis-container">
+            <!-- Dynamic vehicles will be loaded here -->
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const res = await apiCall('/vehicles/', 'GET');
+            const container = document.getElementById('taxis-container');
+            if (res && res.status === 200) {
+                res.data.forEach(v => {
+                    const card = document.createElement('div');
+                    card.className = 'glass glass-card';
+                    
+                    // Determine icon based on vehicle type
+                    let icon = 'bi-car-front';
+                    if(v.vehicle_type === 'SUV') icon = 'bi-truck-front';
+                    if(v.vehicle_type === 'Luxury') icon = 'bi-star';
+                    if(v.vehicle_type === 'Bike') icon = 'bi-bicycle';
+
+                    card.innerHTML = `
+                        <i class="bi ${icon}" style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem; display: block;"></i>
+                        <h3 style="color: white; margin-bottom: 0.5rem;">${v.model} <span style="font-size: 0.8rem; padding: 0.2rem 0.5rem; background: var(--primary); border-radius: 10px; vertical-align: middle; margin-left: 10px;">${v.vehicle_type}</span></h3>
+                        <p style="margin-bottom: 0.2rem;"><strong>License Plate:</strong> ${v.vehicle_number}</p>
+                        <p style="margin-bottom: 1rem;"><strong>Capacity:</strong> ${v.seating_capacity} Passengers</p>
+                        <a href="booking.html" class="btn btn-primary" style="width: 100%;">Book This Taxi</a>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

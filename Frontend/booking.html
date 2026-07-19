@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Ride | Taxi Booking App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="glass">
+        <a href="index.html" class="logo"><i class="bi bi-car-front-fill"></i> TaxiBook</a>
+        <ul>
+            <li><a href="customer_dashboard.html">Dashboard</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 style="margin-bottom: 2rem;">Book Your Ride</h2>
+        <div class="grid">
+            <div class="glass glass-card">
+                <h3>Enter Details</h3>
+                <form onsubmit="submitBooking(event)">
+                    <div class="input-group">
+                        <label>Pickup Location</label>
+                        <input type="text" name="pickup_location" required placeholder="Enter pickup address">
+                    </div>
+                    <div class="input-group">
+                        <label>Drop Location</label>
+                        <input type="text" name="drop_location" required placeholder="Enter drop address">
+                    </div>
+                    <div class="input-group">
+                        <label>Vehicle Type</label>
+                        <select name="vehicle_type" required>
+                            <option value="">Select Vehicle</option>
+                            <option value="Sedan">Sedan (Comfort for 4)</option>
+                            <option value="SUV">SUV (Spacious for 6)</option>
+                            <option value="Luxury">Luxury (Premium Experience)</option>
+                            <option value="Bike">Bike (Quick & Solo)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Estimated Fare: <span id="fare-estimate" style="color: var(--secondary); font-size: 1.2rem;">$0.00</span></label>
+                        <small style="color: #9ca3af;">Fare will be calculated dynamically based on distance.</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Confirm Booking</button>
+                </form>
+            </div>
+            
+            <div class="glass glass-card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; background: rgba(0,0,0,0.2);">
+                <i class="bi bi-map-fill" style="font-size: 4rem; color: #6b7280;"></i>
+                <h3 style="color: #9ca3af; margin-top: 1rem;">Map Integration Placeholder</h3>
+                <p style="text-align: center;">Google Maps UI would render here showing route and live tracking.</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Check if user is logged in
+        if (!localStorage.getItem('user')) {
+            window.location.href = 'login.html';
+        }
+        
+        // Mock Fare update
+        document.querySelector('select[name="vehicle_type"]').addEventListener('change', function(e) {
+            let base = 100;
+            if(e.target.value === 'SUV') base = 250;
+            if(e.target.value === 'Luxury') base = 500;
+            if(e.target.value === 'Bike') base = 50;
+            document.getElementById('fare-estimate').innerText = `$${(base + Math.random()*50).toFixed(2)}`;
+        });
+    </script>
+</body>
+</html>

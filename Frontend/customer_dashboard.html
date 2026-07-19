@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Taxi Booking App</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <nav class="glass">
+        <a href="index.html" class="logo"><i class="bi bi-car-front-fill"></i> TaxiBook</a>
+        <ul>
+            <li><a href="booking.html">Book Ride</a></li>
+            <li><a href="ride_history.html">History</a></li>
+            <li><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h2 style="margin-bottom: 2rem;">Welcome, <span id="user-name" style="color: var(--primary);">User</span>!</h2>
+        
+        <div class="grid">
+            <div class="glass glass-card">
+                <i class="bi bi-geo-alt-fill" style="font-size: 2.5rem; color: var(--secondary);"></i>
+                <h3>Total Rides</h3>
+                <h2 id="total-rides">0</h2>
+            </div>
+            <div class="glass glass-card">
+                <i class="bi bi-wallet2" style="font-size: 2.5rem; color: var(--secondary);"></i>
+                <h3>Total Spent</h3>
+                <h2 id="total-spent">$0.00</h2>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem;">
+            <h3>Recent Bookings</h3>
+            <div class="glass" style="padding: 1rem; overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Pickup</th>
+                            <th>Drop</th>
+                            <th>Status</th>
+                            <th>Fare</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-table-body">
+                        <!-- Data populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            document.getElementById('user-name').innerText = user.full_name;
+
+            // Fetch user's bookings
+            const result = await apiCall('/bookings/', 'GET');
+            if (result && result.status === 200) {
+                const userBookings = result.data.filter(b => b.customer_name_id === user.customer_id || b.customer_id === user.customer_id || b.customer_id === user.id);
+                document.getElementById('total-rides').innerText = userBookings.length;
+                
+                let totalSpent = 0;
+                const tbody = document.getElementById('bookings-table-body');
+                
+                userBookings.forEach(booking => {
+                    if (booking.fare) totalSpent += parseFloat(booking.fare);
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>#${booking.booking_id}</td>
+                        <td>${booking.pickup_location}</td>
+                        <td>${booking.drop_location}</td>
+                        <td><span style="color: ${booking.ride_status === 'Completed' ? 'var(--secondary)' : 'orange'};">${booking.ride_status}</span></td>
+                        <td>$${booking.fare || '0.00'}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                
+                document.getElementById('total-spent').innerText = `$${totalSpent.toFixed(2)}`;
+            }
+        });
+    </script>
+</body>
+</html>

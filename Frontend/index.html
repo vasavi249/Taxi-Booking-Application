@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxi Booking App | Premium Rides</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 4rem 0 2rem 0;
+            color: var(--primary);
+        }
+        
+        /* Categories */
+        .category-card {
+            text-align: center;
+            padding: 2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .category-card i {
+            font-size: 4rem;
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+        .category-card:hover i {
+            color: var(--secondary);
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            padding: 2rem;
+            font-style: italic;
+            position: relative;
+        }
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.3;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0,0,0,0.5);
+            padding: 3rem 5%;
+            margin-top: 5rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .footer-grid ul {
+            list-style: none;
+        }
+        .footer-grid li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-grid a {
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        .footer-grid a:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="glass">
+        <a href="index.html" class="logo"><i class="bi bi-car-front-fill"></i> TaxiBook</a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="vehicles.html">Our Taxis</a></li>
+            <li><a href="booking.html">Book Ride</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html" class="btn btn-primary">Sign Up</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Banner -->
+    <main class="container hero" style="background: radial-gradient(circle, rgba(79,70,229,0.2) 0%, rgba(15,23,42,0) 70%);">
+        
+        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="Premium Taxi" style="width: 100%; max-width: 600px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); margin-bottom: 2rem; animation: zoomIn 1s ease-out;">
+
+        <h1>Your Premium Ride Awaits</h1>
+        <p>Experience the most comfortable, safe, and luxurious rides with TaxiBook. Whether it's a quick trip across town or a comfortable airport transfer, we've got you covered.</p>
+        
+        <div class="glass glass-card" style="margin-top: 3rem; width: 100%; max-width: 800px; display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap;">
+            <div class="input-group" style="flex: 1; min-width: 200px;">
+                <label>Pickup Location</label>
+                <input type="text" placeholder="Enter pickup address...">
+            </div>
+            <div class="input-group" style="flex: 1; min-width: 200px;">
+                <label>Drop Location</label>
+                <input type="text" placeholder="Enter drop address...">
+            </div>
+            <a href="booking.html" class="btn btn-primary" style="height: 45px; display: flex; align-items: center; padding: 0 2rem;">
+                Search Rides
+            </a>
+        </div>
+    </main>
+
+    <!-- Taxi Categories -->
+    <div class="container">
+        <h2 class="section-title">Our Fleet Categories</h2>
+        <div class="grid animate-grid">
+            <div class="glass glass-card category-card">
+                <i class="bi bi-car-front"></i>
+                <h3>Sedan</h3>
+                <p>Comfortable rides for up to 4 passengers.</p>
+            </div>
+            <div class="glass glass-card category-card">
+                <i class="bi bi-truck-front"></i>
+                <h3>SUV</h3>
+                <p>Spacious vehicles for families and luggage.</p>
+            </div>
+            <div class="glass glass-card category-card">
+                <i class="bi bi-star"></i>
+                <h3>Luxury</h3>
+                <p>Premium cars for executive travel.</p>
+            </div>
+            <div class="glass glass-card category-card">
+                <i class="bi bi-bicycle"></i>
+                <h3>Bike</h3>
+                <p>Quick solo rides through city traffic.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offers -->
+    <div class="container">
+        <h2 class="section-title">Exclusive Offers</h2>
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));">
+            <div class="glass glass-card" style="background: linear-gradient(45deg, rgba(16,185,129,0.2), rgba(15,23,42,0)); border-color: var(--secondary);">
+                <h3 style="color: var(--secondary);">FIRST50 - New User Discount</h3>
+                <p>Get 50% off on your first ride when you sign up today! Max discount $20.</p>
+                <a href="register.html" class="btn btn-primary" style="background: var(--secondary);">Claim Offer</a>
+            </div>
+            <div class="glass glass-card" style="background: linear-gradient(45deg, rgba(79,70,229,0.2), rgba(15,23,42,0));">
+                <h3 style="color: var(--primary);">AIRPORT10 - Airport Transfers</h3>
+                <p>Flat 10% discount on all airport drop-offs and pickups. No max limit!</p>
+                <a href="booking.html" class="btn btn-primary">Book Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Us -->
+    <div class="container">
+        <h2 class="section-title">Why Choose TaxiBook?</h2>
+        <div class="grid animate-grid">
+            <div class="glass glass-card">
+                <i class="bi bi-shield-check" style="font-size: 2.5rem; color: var(--secondary);"></i>
+                <h3>Safe & Secure</h3>
+                <p>All our drivers are verified, background-checked, and trips are tracked in real-time.</p>
+            </div>
+            <div class="glass glass-card">
+                <i class="bi bi-lightning-charge" style="font-size: 2.5rem; color: var(--secondary);"></i>
+                <h3>Fast Pickups</h3>
+                <p>Our intelligent AI dispatch system ensures the nearest driver reaches you in minutes.</p>
+            </div>
+            <div class="glass glass-card">
+                <i class="bi bi-wallet2" style="font-size: 2.5rem; color: var(--secondary);"></i>
+                <h3>Transparent Pricing</h3>
+                <p>No hidden charges or unexpected surges. Know your exact fare before you book your ride.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="grid animate-grid">
+            <div class="glass glass-card testimonial-card">
+                <p>"The best taxi booking experience I've ever had. The driver was very polite and the car was spotless!"</p>
+                <h4 style="color: var(--secondary); margin-top: 1rem;">- Sarah Jenkins</h4>
+            </div>
+            <div class="glass glass-card testimonial-card">
+                <p>"I use TaxiBook for all my airport transfers. Always on time, very reliable, and the app is so easy to use."</p>
+                <h4 style="color: var(--secondary); margin-top: 1rem;">- Michael Chen</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid" style="padding: 0;">
+            <div>
+                <h3 style="color: var(--primary);"><i class="bi bi-car-front-fill"></i> TaxiBook</h3>
+                <p style="font-size: 0.9rem;">Your ultimate ride-hailing partner. Connecting you with premium rides across the city in minutes.</p>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="booking.html">Book a Ride</a></li>
+                    <li><a href="login.html">Login</a></li>
+                    <li><a href="register.html">Sign Up</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Legal</h4>
+                <ul>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cancellation Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1rem;">Connect With Us</h4>
+                <div style="display: flex; gap: 1rem; font-size: 1.5rem;">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); color: #9ca3af; font-size: 0.9rem;">
+            &copy; 2024 TaxiBook Application. All rights reserved. Designed for excellence.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
